@@ -12,6 +12,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -179,6 +180,7 @@ fun CameraScreen(
 
             if (destination != IrisDestination.CAMERA) Row(
                 Modifier.align(Alignment.BottomCenter).fillMaxWidth()
+                    .navigationBarsPadding()
                     .padding(horizontal = 18.dp, vertical = 14.dp)
                     .clip(RoundedCornerShape(28.dp))
                     .background(if (darkAppearance) Color(0xE8171918) else Color(0xEFFFFFFF))
@@ -259,9 +261,9 @@ private fun CameraExperience(
                     Text(countdownSeconds.toString(), color = Color.White, fontSize = 72.sp, fontWeight = FontWeight.Light)
                 }
             }
-            Column(Modifier.fillMaxSize().statusBarsPadding().padding(horizontal = 22.dp)) {
+            Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().padding(horizontal = 22.dp)) {
                 Row(Modifier.fillMaxWidth().padding(top = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.End) {
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalAlignment = Alignment.CenterVertically) {
                         GlassIcon("⚙", Color.White, onClick = onOpenSettings)
                         GlassPill(
                             when {
@@ -531,7 +533,16 @@ private fun GlassPill(text: String, accent: Color) {
 @Composable
 private fun GlassIcon(text: String, tint: Color, onClick: () -> Unit) {
     Box(Modifier.size(42.dp).clip(CircleShape).background(Color(0x88131313)).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
-        Text(text, color = tint, fontSize = 17.sp, fontWeight = FontWeight.Medium)
+        Text(
+            text = text,
+            color = tint,
+            fontSize = if (text.length > 2) 10.sp else 17.sp,
+            fontWeight = FontWeight.Medium,
+            maxLines = 1,
+            softWrap = false,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.padding(horizontal = 2.dp)
+        )
     }
 }
 
