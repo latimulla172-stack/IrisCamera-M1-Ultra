@@ -1,0 +1,9 @@
+#!/bin/sh
+# Gradle Wrapper launcher. The official wrapper JAR is intentionally not fabricated.
+APP_HOME=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+WRAPPER_JAR="$APP_HOME/gradle/wrapper/gradle-wrapper.jar"
+if [ ! -f "$WRAPPER_JAR" ]; then
+  echo "Missing official gradle-wrapper.jar. Generate it with an installed Gradle 8.14.9 using: gradle wrapper --gradle-version 8.14.9" >&2
+  exit 1
+fi
+exec java ${JAVA_OPTS:-} ${GRADLE_OPTS:-} -Dorg.gradle.appname=gradlew -classpath "$WRAPPER_JAR" org.gradle.wrapper.GradleWrapperMain "$@"
