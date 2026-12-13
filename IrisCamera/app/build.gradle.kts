@@ -44,9 +44,9 @@ kotlin {
 }
 
 dependencies {
-  implementation("androidx.core:core-ktx:1.16.0")
+    implementation("androidx.core:core-ktx:1.16.0")
     implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.7")
-   implementation(platform("androidx.compose:compose-bom:2025.05.00"))
+    implementation(platform("androidx.compose:compose-bom:2025.05.00"))
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.10.2")
 
     // Online-only services; the camera engine has no dependency on any of these.
@@ -55,8 +55,6 @@ dependencies {
     implementation("com.google.android.play:app-update:2.1.0")
     implementation("com.google.android.play:app-update-ktx:2.1.0")
 
-    val composeBom = platform("androidx.compose:compose-bom:2026.12.00")
-    implementation(composeBom)
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-graphics")
     implementation("androidx.compose.animation:animation")
