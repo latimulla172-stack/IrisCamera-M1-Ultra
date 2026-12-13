@@ -230,14 +230,14 @@ private fun CameraExperience(
 
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         if (uiState.hasCameraPermission) {
-            AndroidView(Modifier.fillMaxSize(), factory = {
+            AndroidView(factory = {
                 preview.setOnTouchListener { _, event ->
                     if (event.action == MotionEvent.ACTION_UP) latestActions.onTapToFocus(event.x, event.y, preview)
                     true
                 }
                 latestActions.onBindPreview(preview)
                 preview
-            })
+            }, modifier = Modifier.fillMaxSize())
             Box(Modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0x90000000), Color.Transparent, Color.Transparent, Color(0xD9000000)))))
             FocusFrameCorners(Modifier.fillMaxSize().padding(horizontal = 42.dp, vertical = 116.dp))
             if (gridEnabled) {
